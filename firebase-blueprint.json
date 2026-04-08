@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Inscricao": {
+      "title": "Inscrição",
+      "description": "Dados do aluno inscrito no Tour Jurídico",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string" },
+        "cpf": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "dataNascimento": { "type": "string" },
+        "unidade": { "type": "string" },
+        "turmaSala": { "type": "string" },
+        "numeroInscricao": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nome", "cpf", "whatsapp", "email", "numeroInscricao"]
+    },
+    "Counter": {
+      "title": "Contador",
+      "description": "Contador sequencial de inscrições",
+      "type": "object",
+      "properties": {
+        "count": { "type": "number" }
+      },
+      "required": ["count"]
+    }
+  },
+  "firestore": {
+    "/inscricoes/{inscricaoId}": {
+      "schema": "Inscricao",
+      "description": "Coleção de inscrições dos alunos"
+    },
+    "/config/registrationCounter": {
+      "schema": "Counter",
+      "description": "Documento único para controle do contador"
+    }
+  }
+}

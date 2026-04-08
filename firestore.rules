@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isValidInscricao(data) {
+      return data.nome is string && data.nome.size() > 0 && data.nome.size() < 100 &&
+             data.cpf is string && data.cpf.size() >= 11 && data.cpf.size() <= 14 &&
+             data.email is string && data.email.matches('^.+@.+\\..+$') &&
+             data.numeroInscricao is number &&
+             data.unidade in ['Saquarema', 'Cabo Frio'];
+    }
+
+    function isValidCounter(data) {
+      return data.count is number && data.count >= 0;
+    }
+
+    // Inscrições: Qualquer um pode criar, mas ninguém pode ler ou alterar publicamente
+    match /inscricoes/{inscricaoId} {
+      allow create: if isValidInscricao(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Contador: Necessário para a transação funcionar publicamente
+    // Em um app real, isso seria protegido, mas para este formulário público
+    // precisamos permitir o incremento.
+    match /config/{counterId} {
+      allow get: if true;
+      allow create, update: if isValidCounter(request.resource.data);
+      allow list, delete: if false;
+    }
+  }
+}
